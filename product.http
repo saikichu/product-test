@@ -1,0 +1,98 @@
+
+
+### 1. GET ALL PRODUCTS
+GET http://127.0.0.1:8000/products/
+Accept: application/json
+
+
+### 2. GET SINGLE PRODUCT 
+GET http://127.0.0.1:8000/products/1/
+Accept: application/json
+
+
+### 3. CREATE PRODUCT 
+POST http://127.0.0.1:8000/products/
+Content-Type: application/json
+
+{
+    "product_name": "Laptop",
+    "product_code": "P101",
+    "category": "Electronics",
+    "price": "55000.00",
+    "stock_quantity": 10
+}
+
+
+### 4. UPDATE PRODUCT
+PUT http://127.0.0.1:8000/products/1/
+Content-Type: application/json
+
+{
+    "product_name": "Dell Laptop",
+    "product_code": "P101",
+    "category": "Electronics",
+    "price": "60000.00",
+    "stock_quantity": 15
+}
+
+
+### 5. DELETE PRODUCT (NORMAL)
+DELETE http://127.0.0.1:8000/products/1/
+
+
+### 6. GET AUTH TOKEN
+POST http://127.0.0.1:8000/api/token/
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "admin"
+}
+
+
+@token = YOUR_TOKEN_HERE
+
+
+### 7. GET ALL PRODUCTS (TOKEN)
+GET  http://127.0.0.1:8000/api/token/
+Authorization: Token {{token}}
+Accept: application/json
+
+
+### 8. GET SINGLE PRODUCT (TOKEN)
+GET  http://127.0.0.1:8000/api/products/1/
+Authorization: Token 
+Accept: application/json
+
+
+### 9. CREATE PRODUCT (TOKEN)
+POST  http://127.0.0.1:8000/api/products/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "product_name": "Mobile",
+    "product_code": "P102",
+    "category": "Electronics",
+    "price": "25000.00",
+    "stock_quantity": 20
+}
+
+
+### 10. UPDATE PRODUCT (TOKEN)
+PUT  http://127.0.0.1:8000/api/products/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "product_name": "Updated Mobile",
+    "product_code": "P102",
+    "category": "Electronics",
+    "price": "27000.00",
+    "stock_quantity": 25
+}
+
+
+### 11. DELETE PRODUCT (TOKEN)
+DELETE  http://127.0.0.1:8000/api/products/1/
+Authorization: Token {{token}}
